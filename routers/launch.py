@@ -2,7 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from database import get_db
-from crud.launch import get_launches, get_launch_success_rate, get_launch_success_rate_by_mission_type, get_launch_success_rate_by_orbit, get_launch_success_rate_by_rocket_variant
+from crud.launch import get_launches, get_launch_success_rate, get_launch_success_rate_by_mission_type, \
+    get_launch_success_rate_by_orbit, get_launch_success_rate_by_rocket_variant, get_launches_by_year_quarter
 from schemas.launch import LaunchResponse
 
 
@@ -55,3 +56,10 @@ def read_success_rate_by_orbit(db: Session = Depends(get_db)):
 )
 def read_success_rate_by_rocket(db: Session = Depends(get_db)):
     return get_launch_success_rate_by_rocket_variant(db=db)
+
+@router.get(
+    "/launch_count_by_date",
+    status_code=status.HTTP_200_OK
+)
+def read_launch_count_by_date(db: Session = Depends(get_db)):
+    return get_launches_by_year_quarter(db=db)

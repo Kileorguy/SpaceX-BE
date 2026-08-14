@@ -156,8 +156,8 @@ def get_launch_success_rate_by_rocket_variant(
         )
         .group_by(RocketDimension.variant, RocketDimension.name, RocketDimension.family)
         .order_by(
-            success_rate.desc()
-        )
+            successful_launches.desc()
+        ).limit(10)
         .all()
     )
 
@@ -169,6 +169,36 @@ def get_launch_success_rate_by_rocket_variant(
             "successful_launches": row.successful_launches,
             "total_launches": row.total_launches,
             "success_rate": float(row.success_rate or 0),
+        }
+        for row in result
+    ]
+
+def get_launches_by_year_quarter(db: Session):
+    result = (
+        db.query(
+            DateDimension.year.label("year"),
+            DateDimension.quarter.label("quarter"),
+            func.count(LaunchFact.success).label("total_launches"))
+        .join(
+            DateDimension,
+            LaunchFact.date_key == DateDimension.date_key
+        )
+        .group_by(
+            DateDimension.year,
+            DateDimension.quarter
+        )
+        .order_by(
+            DateDimension.year,
+            DateDimension.quarter
+        )
+        .all()
+    )
+
+    return [
+        {
+            "year": row.year,
+            "quarter": row.quarter,
+            "total_launches": row.total_launches or 0,
         }
         for row in result
     ]

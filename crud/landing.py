@@ -109,7 +109,7 @@ def get_success_rate_per_landing_type(db: Session):
         )
         .group_by(LandingTypeDimension.landing_type_name)
         .order_by(success_rate.desc())
-        .all()
+        .limit(5)
     )
 
     return {

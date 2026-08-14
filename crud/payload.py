@@ -8,7 +8,7 @@ from models.models import *
 def get_avg_payload_cost_mass_per_type(db: Session):
     result = (
         db.query(
-            PayloadFact.payload_name.label("payload_type"),
+            PayloadFact.payload_type.label("payload_type"),
 
             func.avg(
                 case(
@@ -28,8 +28,8 @@ def get_avg_payload_cost_mass_per_type(db: Session):
                 )
             ).label("avg_mass")
         )
-        .group_by(PayloadFact.payload_name)
-        .order_by(PayloadFact.payload_name)
+        .group_by(PayloadFact.payload_type)
+        .order_by(PayloadFact.payload_type)
         .all()
     )
 
@@ -101,6 +101,9 @@ def get_avg_cost_mass_per_manufacturer(db: Session):
         .group_by(manufacturer.agency_name)
         .order_by(
             func.avg(PayloadFact.cost).desc()
+        )
+        .filter(
+            PayloadFact.payload_type == "Commercial"
         )
         .all()
     )

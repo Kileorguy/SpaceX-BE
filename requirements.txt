@@ -1,0 +1,7 @@
+fastapi[standard]==0.141.1
+pydantic==2.13.4
+python-dotenv==1.2.3
+SQLAlchemy==2.0.52
+starlette==1.6.0
+uvicorn[standard]
+psycopg2-binary
